@@ -80,30 +80,10 @@
         padding: 1.5rem 2rem;
         text-decoration: none;
         border-radius: 8px;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
       }
 
-      .game-button::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
 
-      .game-button:hover::before {
-        opacity: 0.1;
-      }
 
-      .game-button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      }
 
       .game-title {
         font-size: 1.5rem;
@@ -127,14 +107,7 @@
         color: #d4a84b;
       }
 
-      .rogue-tribute:hover {
-        border-color: #d4a84b;
-        background: linear-gradient(135deg, #3a2a18 0%, #2a1a10 100%);
-      }
 
-      .rogue-tribute::before {
-        background: #d4a84b;
-      }
 
       .rogue-tribute .game-title {
         color: #ffd700;
@@ -147,14 +120,7 @@
         color: #7cb87c;
       }
 
-      .rogue-tree:hover {
-        border-color: #7cb87c;
-        background: linear-gradient(135deg, #0f2a0f 0%, #0a1f0a 100%);
-      }
 
-      .rogue-tree::before {
-        background: #7cb87c;
-      }
 
       .rogue-tree .game-title {
         color: #90ee90;
@@ -167,14 +133,7 @@
         color: #b87cc8;
       }
 
-      .rogue-rift:hover {
-        border-color: #b87cc8;
-        background: linear-gradient(135deg, #2a1040 0%, #1a0a2a 100%);
-      }
 
-      .rogue-rift::before {
-        background: #b87cc8;
-      }
 
       .rogue-rift .game-title {
         color: #da70d6;

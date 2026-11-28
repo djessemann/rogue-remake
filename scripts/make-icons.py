@@ -4,7 +4,7 @@ Run: python3 scripts/make-icons.py
 Needs Pillow and the JetBrains Mono / DejaVu Sans Mono fonts.
 """
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -22,16 +22,16 @@ def font(size):
 
 
 THEMES = {
-    'tribute': dict(bg='#120b06', bg2='#2a1a0e', wall='#a8652a', floor='#5a4c40',
+    'tribute': dict(bg='#120b06', wall='#a8652a', floor='#5a4c40',
                     door='#c08040', hero='#ffd700', monster='#ff5544', gold='#ffee44',
                     stairs='#33dddd'),
-    'tree': dict(bg='#14261a', bg2='#24442c', wall='#6f9a4c', floor='#4a6a4a',
+    'tree': dict(bg='#14261a', wall='#6f9a4c', floor='#4a6a4a',
                  door='#a0c070', hero='#f0f8e0', monster='#ff7755', gold='#ffe066',
                  stairs='#90ee90'),
-    'rift': dict(bg='#0a0515', bg2='#20103a', wall='#6a3aa8', floor='#4a3a6a',
+    'rift': dict(bg='#0a0515', wall='#6a3aa8', floor='#4a3a6a',
                  door='#a070d0', hero='#da70d6', monster='#55ddff', gold='#ffd966',
                  stairs='#a0e0f0'),
-    'portal': dict(bg='#050505', bg2='#1a1a1a', wall='#555555', floor='#333333',
+    'portal': dict(bg='#050505', wall='#555555', floor='#333333',
                    door='#777777', hero='#ffffff', monster='#ff5544', gold='#ffee44',
                    stairs='#33dddd'),
 }
@@ -42,32 +42,18 @@ def rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def radial_bg(w, h, inner, outer):
-    """Soft radial glow from the center, inner color fading to outer."""
-    img = Image.new('RGB', (w, h), rgb(outer))
-    glow = Image.new('L', (w, h), 0)
-    d = ImageDraw.Draw(glow)
-    r = int(max(w, h) * 0.45)
-    d.ellipse([w // 2 - r, h // 2 - r, w // 2 + r, h // 2 + r], fill=255)
-    glow = glow.filter(ImageFilter.GaussianBlur(r * 0.6))
-    img.paste(Image.new('RGB', (w, h), rgb(inner)), mask=glow)
-    return img
+def flat_bg(w, h, color):
+    return Image.new('RGB', (w, h), rgb(color))
 
 
-def glow_text(img, xy, ch, fnt, color, blur, strength=2):
-    """Draw a glyph with a soft colored glow behind it."""
-    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(layer).text(xy, ch, font=fnt, fill=rgb(color) + (255,), anchor='mm')
-    halo = layer.filter(ImageFilter.GaussianBlur(blur))
-    for _ in range(strength):
-        img.alpha_composite(halo)
-    img.alpha_composite(layer)
+def draw_glyph(img, xy, ch, fnt, color):
+    ImageDraw.Draw(img).text(xy, ch, font=fnt, fill=rgb(color) + (255,), anchor='mm')
 
 
 def make_icon(theme, size, maskable=False):
     t = THEMES[theme]
     S = 1024
-    img = radial_bg(S, S, t['bg2'], t['bg']).convert('RGBA')
+    img = flat_bg(S, S, t['bg']).convert('RGBA')
     d = ImageDraw.Draw(img)
 
     # Faint floor-dot grid
@@ -77,9 +63,9 @@ def make_icon(theme, size, maskable=False):
         for gx in range(step // 2, S, step):
             d.ellipse([gx - dot, gy - dot, gx + dot, gy + dot], fill=rgb(t['floor']) + (255,))
 
-    # Big glowing @. Maskable icons keep it inside the safe zone.
+    # Big @. Maskable icons keep it inside the safe zone.
     fsize = 560 if maskable else 700
-    glow_text(img, (S // 2, S // 2 - 20), '@', font(fsize), t['hero'], 40)
+    draw_glyph(img, (S // 2, S // 2 - 20), '@', font(fsize), t['hero'])
 
     return img.convert('RGB').resize((size, size), Image.LANCZOS)
 
@@ -99,7 +85,7 @@ SCENE = [
 
 def make_share(theme, w=1200, h=630):
     t = THEMES[theme]
-    img = radial_bg(w, h, t['bg2'], t['bg']).convert('RGBA')
+    img = flat_bg(w, h, t['bg']).convert('RGBA')
     cols = max(len(r) for r in SCENE)
     rows = len(SCENE)
     cell = min((w - 160) // cols, (h - 160) // rows)
@@ -109,7 +95,7 @@ def make_share(theme, w=1200, h=630):
     colors = {'#': t['wall'], '.': t['floor'], '+': t['door'], '=': t['wall'],
               '*': t['gold'], 'K': t['monster'], '>': t['stairs'], '@': t['hero']}
     d = ImageDraw.Draw(img)
-    glows = []
+    bright = []
     for y, row in enumerate(SCENE):
         for x, ch in enumerate(row):
             if ch == ' ':
@@ -117,21 +103,21 @@ def make_share(theme, w=1200, h=630):
             pos = (ox + x * cell, oy + y * cell)
             draw_ch = '#' if ch == '=' else ch
             if ch in '@K*>':
-                glows.append((pos, draw_ch, colors[ch]))
+                bright.append((pos, draw_ch, colors[ch]))
             else:
                 d.text(pos, draw_ch, font=fnt, fill=rgb(colors[ch]) + (255,), anchor='mm')
-    for pos, ch, color in glows:
+    for pos, ch, color in bright:
         f = font(int(cell * 1.35)) if ch == '@' else fnt
-        glow_text(img, pos, ch, f, color, cell * 0.35, strength=3 if ch == '@' else 1)
+        draw_glyph(img, pos, ch, f, color)
     return img.convert('RGB')
 
 
 def make_portal_share(w=1200, h=630):
-    img = radial_bg(w, h, '#161616', '#050505').convert('RGBA')
+    img = flat_bg(w, h, '#050505').convert('RGBA')
     fnt = font(300)
     for i, theme in enumerate(['tribute', 'tree', 'rift']):
         x = w // 2 + (i - 1) * 330
-        glow_text(img, (x, h // 2 - 10), '@', fnt, THEMES[theme]['hero'], 30)
+        draw_glyph(img, (x, h // 2 - 10), '@', fnt, THEMES[theme]['hero'])
     return img.convert('RGB')
 
 
