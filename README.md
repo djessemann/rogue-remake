@@ -20,3 +20,8 @@ the Vite build, renames `portal.html` to `index.html`, and copies the
 pre-built `rogue-tree/` and `dimensional-drift/` directories in. Both
 Netlify and the GitHub Pages workflow run this same command, so the two
 deployments can't drift apart.
+
+## Icons and share images
+
+`python3 scripts/make-icons.py` regenerates the home-screen icons, web
+manifest icons and social share images for the portal and each game.
