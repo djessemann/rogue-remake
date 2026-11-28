@@ -457,3 +457,11 @@ body {
   color: var(--text-color);
   text-decoration: underline;
 }
+
+/* iOS 26 blurs a strip just below the status bar in home-screen web apps.
+   Push the stat line clear of it. */
+@media (display-mode: standalone) {
+  #game-container {
+    padding-top: calc(env(safe-area-inset-top) + 40px);
+  }
+}

@@ -1,9 +1,9 @@
 import * as ROT from 'rot-js';
 
 // Viewport size - smaller viewport = larger characters
-// 20x12 gives a nice zoomed-in feel on mobile
-const VIEWPORT_COLS = 20;
-const VIEWPORT_ROWS = 12;
+// 15x13 keeps tiles big enough to read on a phone
+const VIEWPORT_COLS = 15;
+const VIEWPORT_ROWS = 13;
 
 export class Display {
   private rotDisplay: ROT.Display;
@@ -47,6 +47,9 @@ export class Display {
     }
 
     window.addEventListener('resize', () => this.handleResize());
+    // Re-measure once the rest of the layout (controls, message log) is in
+    // place, and whenever the space for the map changes.
+    new ResizeObserver(() => this.handleResize()).observe(this.container);
   }
 
   private applyCanvasScaling(canvas: HTMLCanvasElement, dpr: number): void {
