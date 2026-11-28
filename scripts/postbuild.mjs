@@ -1,4 +1,4 @@
-// Shared post-build step for every host we deploy to (Netlify, GitHub Pages).
+// Shared post-build step for every host we deploy to (GitHub Pages).
 // Vite emits the portal as portal.html; the site needs it as the root index,
 // alongside the pre-built game directories that live outside the Vite build.
 import { cp, rename, access } from 'node:fs/promises';

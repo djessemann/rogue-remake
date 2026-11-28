@@ -1,25 +1,21 @@
 3 versions of the game live to play with.
 
-**Netlify:** https://rogue-tribute.netlify.app/
+**Live site:** https://djessemann.github.io/rogue-remake/
 
-**GitHub Pages:** https://djessemann.github.io/rogue-remake/
+The Rogues Gallery portal at the root links to each version:
 
-Both hosts serve the same site from `main`, with the Rogues Gallery portal at the root
-linking to each version:
-
-| | Netlify | GitHub Pages |
-|---|---|---|
-| Rogue Tribute | [/rogue-tribute/](https://rogue-tribute.netlify.app/rogue-tribute/) | [link](https://djessemann.github.io/rogue-remake/rogue-tribute/) |
-| Rogue Tree | [/rogue-tree/](https://rogue-tribute.netlify.app/rogue-tree/) | [link](https://djessemann.github.io/rogue-remake/rogue-tree/) |
-| Rogue Rift | [/dimensional-drift/](https://rogue-tribute.netlify.app/dimensional-drift/) | [link](https://djessemann.github.io/rogue-remake/dimensional-drift/) |
+| Game | Link |
+|---|---|
+| Rogue Tribute | https://djessemann.github.io/rogue-remake/rogue-tribute/ |
+| Rogue Tree | https://djessemann.github.io/rogue-remake/rogue-tree/ |
+| Rogue Rift | https://djessemann.github.io/rogue-remake/dimensional-drift/ |
 
 ## Building
 
 `npm run build:site` produces the full deployable site in `dist/`: it runs
 the Vite build, renames `portal.html` to `index.html`, and copies the
-pre-built `rogue-tree/` and `dimensional-drift/` directories in. Both
-Netlify and the GitHub Pages workflow run this same command, so the two
-deployments can't drift apart.
+pre-built `rogue-tree/` and `dimensional-drift/` directories in. The GitHub
+Pages workflow runs this command on every push to `main`.
 
 ## Icons and share images
 
