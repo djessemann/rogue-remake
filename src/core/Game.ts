@@ -839,7 +839,7 @@ export class Game {
         <p><strong>Combat:</strong> Move into monsters to attack.</p>
         <p><strong>Food:</strong> Restores hunger and 25% HP.</p>
         <button class="modal-close-btn">Close</button>
-        <a class="modal-home-link" href="../" onclick="return confirm('Leave this game? Your progress will be lost.')">Back to gallery</a>
+        <a class="modal-home-link" href="../">Back to gallery</a>
       `;
       document.body.appendChild(modal);
 

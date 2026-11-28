@@ -36,5 +36,30 @@
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
+    <script>
+      // In-app confirm before leaving for the gallery (runs aren't saved)
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.modal-home-link');
+        if (!link) return;
+        e.preventDefault();
+        var m = document.getElementById('leave-modal');
+        if (!m) {
+          m = document.createElement('div');
+          m.id = 'leave-modal';
+          m.innerHTML =
+            '<div class="leave-box" role="dialog" aria-modal="true" aria-labelledby="leave-title">' +
+            '<h2 id="leave-title">Leave this game?</h2>' +
+            '<p>Your progress will be lost.</p>' +
+            '<button type="button" class="modal-close-btn leave-stay">Keep playing</button>' +
+            '<a class="modal-close-btn leave-go" href="' + link.getAttribute('href') + '">Leave</a>' +
+            '</div>';
+          document.body.appendChild(m);
+          m.addEventListener('click', function (ev) {
+            if (ev.target === m || ev.target.classList.contains('leave-stay')) m.classList.remove('open');
+          });
+        }
+        m.classList.add('open');
+      });
+    </script>
   </body>
 </html>
