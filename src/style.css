@@ -446,3 +446,14 @@ body {
 #help-modal p {
   font-size: clamp(14px, 3.7vw, 18px);
 }
+
+.modal-home-link {
+  display: block;
+  width: fit-content;
+  margin: 16px auto 0;
+  padding: 8px 12px;
+  font-family: monospace;
+  font-size: clamp(14px, 3.7vw, 18px);
+  color: var(--text-color);
+  text-decoration: underline;
+}

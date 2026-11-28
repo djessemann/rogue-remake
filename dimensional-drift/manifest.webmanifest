@@ -3,7 +3,7 @@
   "short_name": "Rogue Rift",
   "description": "Drift through dimensions. 10 unique realms await the bold traveler.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "../",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",

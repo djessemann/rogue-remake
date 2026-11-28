@@ -3,7 +3,7 @@
   "short_name": "Rogues",
   "description": "The classic dungeon crawl. Descend 26 levels to find the Glowing Goblet.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "../",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
