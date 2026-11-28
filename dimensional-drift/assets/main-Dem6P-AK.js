@@ -58,7 +58,7 @@ void main() {
         <p><strong>Combat:</strong> Move into monsters to attack.</p>
         <p><strong>Food:</strong> Restores hunger and 25% HP.</p>
         <button class="modal-close-btn">Close</button>
-        <a class="modal-home-link" href="../" onclick="return confirm('Leave this game? Your progress will be lost.')">Back to all games</a>
+        <a class="modal-home-link" href="../" onclick="return confirm('Leave this game? Your progress will be lost.')">Back to gallery</a>
       `,document.body.appendChild(e),e.querySelector(".modal-close-btn").addEventListener("click",()=>{e.classList.remove("open")})),e.classList.add("open")}showGameOver(e){this.addMessage(e);let t=document.getElementById("gameover-modal");t||(t=document.createElement("div"),t.id="gameover-modal",document.body.appendChild(t)),t.innerHTML=`
       <h2>Game Over</h2>
       <p class="death-reason">${e}</p>
