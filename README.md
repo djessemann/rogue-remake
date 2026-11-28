@@ -9,7 +9,7 @@ linking to each version:
 
 | | Netlify | GitHub Pages |
 |---|---|---|
-| Rogue Tribute | [/rogues-gallery/](https://rogue-tribute.netlify.app/rogues-gallery/) | [link](https://djessemann.github.io/rogue-remake/rogues-gallery/) |
+| Rogue Tribute | [/rogue-tribute/](https://rogue-tribute.netlify.app/rogue-tribute/) | [link](https://djessemann.github.io/rogue-remake/rogue-tribute/) |
 | Rogue Tree | [/rogue-tree/](https://rogue-tribute.netlify.app/rogue-tree/) | [link](https://djessemann.github.io/rogue-remake/rogue-tree/) |
 | Rogue Rift | [/dimensional-drift/](https://rogue-tribute.netlify.app/dimensional-drift/) | [link](https://djessemann.github.io/rogue-remake/dimensional-drift/) |
 

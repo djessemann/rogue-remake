@@ -22,7 +22,7 @@ def font(size):
 
 
 THEMES = {
-    'gallery': dict(bg='#120b06', bg2='#2a1a0e', wall='#a8652a', floor='#5a4c40',
+    'tribute': dict(bg='#120b06', bg2='#2a1a0e', wall='#a8652a', floor='#5a4c40',
                     door='#c08040', hero='#ffd700', monster='#ff5544', gold='#ffee44',
                     stairs='#33dddd'),
     'tree': dict(bg='#14261a', bg2='#24442c', wall='#6f9a4c', floor='#4a6a4a',
@@ -129,7 +129,7 @@ def make_share(theme, w=1200, h=630):
 def make_portal_share(w=1200, h=630):
     img = radial_bg(w, h, '#161616', '#050505').convert('RGBA')
     fnt = font(300)
-    for i, theme in enumerate(['gallery', 'tree', 'rift']):
+    for i, theme in enumerate(['tribute', 'tree', 'rift']):
         x = w // 2 + (i - 1) * 330
         glow_text(img, (x, h // 2 - 10), '@', fnt, THEMES[theme]['hero'], 30)
     return img.convert('RGB')
@@ -149,7 +149,7 @@ def write_set(theme, out_dir):
 
 
 if __name__ == '__main__':
-    write_set('gallery', 'public/rogues-gallery')
+    write_set('tribute', 'public/rogue-tribute')
     write_set('tree', 'rogue-tree')
     write_set('rift', 'dimensional-drift')
     write_set('portal', 'public')

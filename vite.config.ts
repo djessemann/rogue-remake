@@ -6,7 +6,7 @@ const theme = process.env.VITE_THEME || 'classic';
 const isRiftBuild = theme === 'rift';
 
 // For rift theme builds, we build a single-page app to dimensional-drift/
-// For classic/default builds, we build the portal + rogues-gallery
+// For classic/default builds, we build the portal + rogue-tribute
 const getRollupInput = () => {
   if (isRiftBuild) {
     return {
@@ -15,7 +15,7 @@ const getRollupInput = () => {
   }
   return {
     main: resolve(__dirname, 'portal.html'),
-    'rogues-gallery': resolve(__dirname, 'rogues-gallery/index.html'),
+    'rogue-tribute': resolve(__dirname, 'rogue-tribute/index.html'),
   };
 };
 
