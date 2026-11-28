@@ -4,12 +4,12 @@
 
 **GitHub Pages:** https://djessemann.github.io/rogue-remake/
 
-Both hosts serve the same site from `main`, with a portal at the root
+Both hosts serve the same site from `main`, with the Rogues Gallery portal at the root
 linking to each version:
 
 | | Netlify | GitHub Pages |
 |---|---|---|
-| Rogues Gallery | [/rogues-gallery/](https://rogue-tribute.netlify.app/rogues-gallery/) | [link](https://djessemann.github.io/rogue-remake/rogues-gallery/) |
+| Rogue Tribute | [/rogues-gallery/](https://rogue-tribute.netlify.app/rogues-gallery/) | [link](https://djessemann.github.io/rogue-remake/rogues-gallery/) |
 | Rogue Tree | [/rogue-tree/](https://rogue-tribute.netlify.app/rogue-tree/) | [link](https://djessemann.github.io/rogue-remake/rogue-tree/) |
 | Rogue Rift | [/dimensional-drift/](https://rogue-tribute.netlify.app/dimensional-drift/) | [link](https://djessemann.github.io/rogue-remake/dimensional-drift/) |
 

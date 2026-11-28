@@ -1,6 +1,6 @@
 {
-  "name": "Rogue",
-  "short_name": "Rogue",
+  "name": "Rogues Gallery",
+  "short_name": "Rogues Gallery",
   "description": "Three takes on the classic dungeon crawl.",
   "start_url": "./",
   "scope": "./",

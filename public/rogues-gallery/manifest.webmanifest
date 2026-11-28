@@ -1,6 +1,6 @@
 {
-  "name": "Rogues Gallery",
-  "short_name": "Rogues",
+  "name": "Rogue Tribute",
+  "short_name": "Rogue Tribute",
   "description": "The classic dungeon crawl. Descend 26 levels to find the Glowing Goblet.",
   "start_url": "./",
   "scope": "../",

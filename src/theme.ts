@@ -8,7 +8,7 @@ export interface GameTheme {
   goalItem: string;
   goalItemChar: string;
   goalVerb: string; // "descend" or "drift"
-  locationName: string; // "gallery" or "dimensions"
+  locationName: string; // "dungeon" or "rift"
   levelWord: string; // "Level" or "Dimension"
   goldName: string; // "gold" or "credits"
   foodName: string; // "food" or "rations"
@@ -41,11 +41,11 @@ export interface GameTheme {
 }
 
 const classicTheme: GameTheme = {
-  name: 'Rogues Gallery',
+  name: 'Rogue Tribute',
   goalItem: 'The Glowing Goblet',
   goalItemChar: 'U',
   goalVerb: 'descend',
-  locationName: 'gallery',
+  locationName: 'dungeon',
   levelWord: 'Level',
   goldName: 'gold',
   foodName: 'some food',
@@ -108,8 +108,8 @@ const classicTheme: GameTheme = {
   },
 
   victoryTitle: 'Victory!',
-  victoryMessage: 'You have retrieved the Glowing Goblet and escaped Rogue\'s Gallery!',
-  helpGoalText: 'Descend through the gallery, find the Glowing Goblet, and return to the surface.',
+  victoryMessage: 'You have retrieved the Glowing Goblet and escaped the dungeon!',
+  helpGoalText: 'Descend through the dungeon, find the Glowing Goblet, and return to the surface.',
 };
 
 const riftTheme: GameTheme = {
